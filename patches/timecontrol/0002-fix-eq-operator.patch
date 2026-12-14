@@ -1,0 +1,19 @@
+Fix "sh: eq: unknown operand" in timecontrolctrl
+
+The check for "no enabled device rules" used "eq" instead of "-eq", so the
+daemon logged an error every minute and never stopped when all rules were
+disabled.
+
+diff --git a/luci-app-timecontrol/root/usr/bin/timecontrolctrl b/luci-app-timecontrol/root/usr/bin/timecontrolctrl
+index c65fa2a..c8eb379 100644
+--- a/luci-app-timecontrol/root/usr/bin/timecontrolctrl
++++ b/luci-app-timecontrol/root/usr/bin/timecontrolctrl
+@@ -318,7 +318,7 @@ main_loop() {
+     init_dirs
+     while :; do
+         dbg "开始检查设备"
+-        [ `uci show $NAME 2>/dev/null | grep "enable='1'" | grep "device" | grep -oE '\[[0-9]+\]' | grep -oE '[0-9]+' | sort -un | wc -l` eq 0 ] && timecontrol stop && break
++        [ `uci show $NAME 2>/dev/null | grep "enable='1'" | grep "device" | grep -oE '\[[0-9]+\]' | grep -oE '[0-9]+' | sort -un | wc -l` -eq 0 ] && timecontrol stop && break
+         # Several rules for one device: allow it if any rule allows it (each rule used to block on its own)
+         allowed_targets=" "
+         for id in $(get_enabled_devices); do

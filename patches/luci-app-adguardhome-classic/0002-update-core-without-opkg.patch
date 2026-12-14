@@ -1,0 +1,27 @@
+Fall back to uname -m when opkg is missing
+
+ImmortalWrt 25.12 uses apk, so "opkg info kernel" prints nothing, the
+architecture is empty and update_core.sh exits with "error not support".
+
+diff --git a/root/usr/share/AdGuardHome/update_core.sh b/root/usr/share/AdGuardHome/update_core.sh
+index 2469919..19eb393 100755
+--- a/root/usr/share/AdGuardHome/update_core.sh
++++ b/root/usr/share/AdGuardHome/update_core.sh
+@@ -54,7 +54,7 @@ check_latest_version(){
+ 	fi
+ }
+ doupx(){
+-	Archt="$(opkg info kernel | grep Architecture | awk -F "[ _]" '{print($2)}')"
++	Archt="$(opkg info kernel 2>/dev/null | grep Architecture | awk -F "[ _]" '{print($2)}')"; [ -z "$Archt" ] && Archt="$(uname -m)"
+ 	case $Archt in
+ 	"i386")
+ 	Arch="i386"
+@@ -118,7 +118,7 @@ doupdate_core(){
+ 	echo -e "Updating core..." 
+ 	mkdir -p "/tmp/AdGuardHomeupdate"
+ 	rm -rf /tmp/AdGuardHomeupdate/* >/dev/null 2>&1
+-	Archt="$(opkg info kernel | grep Architecture | awk -F "[ _]" '{print($2)}')"
++	Archt="$(opkg info kernel 2>/dev/null | grep Architecture | awk -F "[ _]" '{print($2)}')"; [ -z "$Archt" ] && Archt="$(uname -m)"
+ 	case $Archt in
+ 	"i386")
+ 	Arch="386"
