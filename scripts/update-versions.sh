@@ -104,7 +104,8 @@ kernel_block() { # version, file to reuse the toolchain from -> KEY=VALUE lines
     tar -xzf "$WORK/$v.tar.gz" -C "$WORK/k-$v"
     hdr="$(find "$WORK/k-$v" -name "header-$v*.tar.gz" | head -n1)"
     [ -n "$hdr" ] || { echo "no headers in kernel $v" >&2; return 1; }
-    tar -xzf "$hdr" -C "$WORK/k-$v" include/config/auto.conf include/generated/utsrelease.h
+    # members may start with "./" (ophub kernels from 6.12.121 on)
+    tar -xzf "$hdr" -C "$WORK/k-$v" --wildcards '*include/config/auto.conf' '*include/generated/utsrelease.h'
     lv="$(sed -nE "s/^#define UTS_RELEASE \"${v//./\\.}(.*)\"$/\1/p" "$WORK/k-$v/include/generated/utsrelease.h")"
     cc="$(sed -n 's/^CONFIG_CC_VERSION_TEXT=//p' "$WORK/k-$v/include/config/auto.conf" | tr -d '"')"
     tc="$(sed -nE 's/.*Arm GNU Toolchain ([0-9]+\.[0-9]+)\.[Rr]el([0-9]+).*/arm-gnu-toolchain-\1.rel\2-aarch64-aarch64-none-linux-gnu/p' <<<"$cc")"
