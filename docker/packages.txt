@@ -4,7 +4,6 @@
 # LuCI
 luci-i18n-base-zh-cn
 luci-theme-argon
-luci-app-argon-config
 luci-i18n-argon-config-zh-cn
 luci-app-package-manager
 luci-i18n-package-manager-zh-cn
