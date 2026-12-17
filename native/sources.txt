@@ -5,6 +5,6 @@ mosdns  https://github.com/sbwml/luci-app-mosdns.git   a8a6caffe04167dbb17407a63
 momo    https://github.com/nikkinikki-org/OpenWrt-momo.git  201584dde933e9b1b094bca313719466cd1a3910  momo luci-app-momo
 lucky   https://github.com/gdy666/luci-app-lucky.git   6a45642e369c70d8eb4ecb7aba092e2787d42dfb  lucky luci-app-lucky
 amlogic https://github.com/ophub/luci-app-amlogic.git  006da042e401d381f793f48c4db0fbf3db7106ab  luci-app-amlogic
-helloworld https://github.com/fw876/helloworld.git  b4f279102c3a0a26d1b330f992925b87b3c8247f  shadowsocksr-libev luci-app-ssr-plus
+helloworld https://github.com/fw876/helloworld.git  32847d941487b482b1a540d1a57a51e9b2ac94e4  shadowsocksr-libev luci-app-ssr-plus
 timecontrol https://github.com/sirpdboy/luci-app-timecontrol.git  52b82003a9392fb2692662bb702d5610ce9ec505  luci-app-timecontrol
 luci-app-adguardhome-classic https://github.com/rufengsuixing/luci-app-adguardhome.git  37fdf502b99328b37c9ef4c4387f069f67253f85  .
